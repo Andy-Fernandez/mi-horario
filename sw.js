@@ -3,7 +3,7 @@ const prefix = 'mis-aventuras-' + self.registration.scope + '-'
 const cacheName = prefix + 'v1'
 const files = [
   './', './index.html', './app.webmanifest', './style.css', './app.js',
-  './schedule.js', './today.js', './illustrations.js', './resources.js',
+  './install.js', './schedule.js', './today.js', './illustrations.js', './resources.js',
   './assets/baloo-2.woff2', './assets/nunito.woff2', './assets/explorador.webp',
   './assets/icons.svg', './assets/logo.svg', './assets/mapa.svg',
   './assets/icon-180.png', './assets/icon-192.png', './assets/icon-512.png'

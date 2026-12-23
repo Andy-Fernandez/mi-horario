@@ -376,3 +376,27 @@ main.wrap, #agenda { container-type: inline-size }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
 }
+
+#install:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--blue);
+  color: white;
+  font-size: .9rem;
+  font-weight: 850;
+  border-radius: 99px;
+  min-height: 44px;
+  padding-inline: 12px;
+  flex-shrink: 0;
+}
+#install .icon { width: 17px }
+@media (max-width: 800px) {
+  #install { margin-left: auto }
+  .bar:has(#install:not([hidden])) .brand { font-size: min(5.4vw, 1.6rem); gap: 4px }
+  .bar:has(#install:not([hidden])) .brand img { width: min(9vw, 2.7rem) }
+}
+@media (max-width: 370px) {
+  #install .icon { display: none }
+}

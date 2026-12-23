@@ -31,7 +31,7 @@ jobs:
       - name: Preparar archivos estáticos
         run: |
           mkdir _site
-          cp -R assets licenses index.html app.webmanifest style.css app.js today.js schedule.js resources.js illustrations.js _site/
+          cp -R assets licenses index.html app.webmanifest style.css app.js install.js today.js schedule.js resources.js illustrations.js _site/
           sed "s/'v1'/'$GITHUB_SHA'/" sw.js > _site/sw.js
       - uses: actions/upload-pages-artifact@v4
         with:

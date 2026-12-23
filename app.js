@@ -1,3 +1,4 @@
+import { setupInstall } from './install.js'
 import { activities, missions, adventures } from './schedule.js'
 import { resources } from './resources.js'
 import { illustration, weeklyIllustration } from './illustrations.js'
@@ -103,6 +104,15 @@ function showLibrary() {
 }
 
 function details(kind, key) {
+  if (kind === 'install') return `
+    <h2 id="detail-title">Instalar Mis Aventuras</h2>
+    <p>Para abrir el horario desde la pantalla de inicio, sigue estos pasos en Safari.</p>
+    <ol>
+      <li>Toca <strong>Compartir</strong> (el cuadrado con una flecha hacia arriba). Puede estar en el menú de tres puntos.</li>
+      <li>Elige <strong>Añadir a pantalla de inicio</strong>.</li>
+      <li>Si aparece <strong>Abrir como app web</strong>, actívalo. Toca <strong>Añadir</strong>.</li>
+    </ol>
+    <div class="buttons"><button class="primary" data-close>Entendido</button></div>`
   if (kind === 'reset') return `
     <h2 id="detail-title">¿Reiniciar el día?</h2>
     <p>Se borrarán las marcas de las actividades y misiones de hoy en este dispositivo. También se reinician solas a medianoche.</p>
@@ -184,6 +194,10 @@ $('.mission-heading').insertAdjacentHTML('afterbegin', trophy)
 $('#mission-list').innerHTML = missions.map((item, i) =>
   `<label class="mission"><span class="mini-art">${missionArt[i]}</span><span class="name">${item.title}</span>
     ${checkbox(item, 'span')}</label>`).join('')
+setupInstall($('#install'), () => {
+  history.pushState({ layers: ['install'] }, '')
+  renderDialog()
+})
 $('#reset').dataset.open = 'reset'
 document.addEventListener('change', event => {
   if (!event.target.matches('input[type=checkbox]')) return

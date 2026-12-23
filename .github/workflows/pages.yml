@@ -1,0 +1,40 @@
+name: Publicar Mis Aventuras
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Verificar horario y estado diario
+        run: node --test
+      - uses: actions/configure-pages@v5
+      - name: Preparar archivos estáticos
+        run: |
+          mkdir _site
+          cp -R assets licenses index.html app.webmanifest style.css app.js today.js schedule.js resources.js illustrations.js _site/
+          sed "s/'v1'/'$GITHUB_SHA'/" sw.js > _site/sw.js
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment

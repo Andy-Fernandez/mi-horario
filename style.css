@@ -1,0 +1,378 @@
+@font-face {
+  font-family: Nunito;
+  src: url("./assets/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Baloo;
+  src: url("./assets/baloo-2.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  --ink: #193356;
+  --muted: #536884;
+  --blue: #1462ce;
+  --fill: #216ee6;
+  --light: #e9f3ff;
+  --border: #dfe7f2;
+  --page: #f6f8fc;
+  --green: #148257;
+  --display: Baloo, Nunito, sans-serif;
+  --shadow: 0 3px 0 #203b6410, 0 4px 14px #203b6404;
+  --gutter: clamp(1rem, 4vw, 3rem);
+}
+* { box-sizing: border-box }
+[hidden], .mobile { display: none }
+body, h1, h2, h3, p { margin: 0 }
+body {
+  font: 650 1rem/1.5 Nunito, system-ui, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+body:has(dialog[open]) { overflow: hidden }
+button, a, input, label {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button, a {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  transition: background-color .16s, color .16s, box-shadow .16s, border-color .16s, transform .14s;
+}
+button:active, a:active { transform: scale(.98) }
+button:focus-visible, a:focus-visible, input:focus-visible + span {
+  outline: 3px solid #095dca;
+  outline-offset: 3px;
+}
+main:focus { outline: 0 }
+h1, h2, .brand, .card strong, #daily-idea strong {
+  font: 800 1.7rem/1.16 var(--display);
+  letter-spacing: -.025em;
+}
+h1 { font-size: clamp(2.1rem, 4vw, 3.25rem) }
+.icon {
+  flex: none;
+  width: 1.32rem;
+  height: 1.32rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wrap {
+  width: min(1120px, 100% - max(var(--gutter), env(safe-area-inset-left)) - max(var(--gutter), env(safe-area-inset-right)));
+  margin-inline: auto;
+}
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.skip:focus { background: white; display: block; text-align: center; padding: 12px }
+header { background: white; border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top) }
+.bar, .brand, nav, nav a, #reset, .date, .action, .idea-label, .time, .detail-label, .buttons, .dialog-bar, .schedule-title, .mission-heading, .mission, .activity, .activity button, #periods, #periods button {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.bar { min-height: 80px; justify-content: space-between }
+.brand { font-size: 1.85rem; letter-spacing: -.035em }
+.brand img { width: 3.125rem; height: auto }
+nav { gap: .5rem; font-size: 1.025rem; font-weight: 850; color: var(--muted) }
+nav a { min-height: 46px; padding: 0 1.18rem; border-radius: 99px; justify-content: center }
+nav a.mobile { display: none }
+nav a[aria-current] { color: var(--blue); background: var(--light) }
+#reset { border-radius: 99px; border: 1.5px solid var(--border); padding: 0 1rem; min-height: 44px; color: #425876; font-weight: 800; font-size: .94rem }
+#reset .icon { width: 18px }
+main { padding: 26px 0 calc(3rem + env(safe-area-inset-bottom)) }
+#warning, #offline-warning { background: #fff1cf; padding: 12px; margin-bottom: 1rem; border-radius: 1rem }
+
+/* The illustration fades into clean sky so text can grow independently. */
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #c7ecff;
+  min-height: clamp(205px, 20vw, 236px);
+  display: flex;
+  align-items: center;
+}
+.landscape {
+  position: absolute;
+  height: 124%;
+  width: auto;
+  right: 0;
+  top: -9%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 28%);
+}
+.hero-copy { padding: 1.8rem 0 1.8rem 3.8%; width: 54% }
+.date { font-weight: 850; color: #284e74; margin-bottom: .28rem }
+.date .icon { width: 1.22rem }
+.hero h1 { color: #143463; font-size: clamp(2.35rem, 4.45vw, 3.5rem); letter-spacing: -.03em }
+.progress { margin-top: .86rem; width: min(85%, 355px); font-weight: 750; color: #2b4b6e }
+.progress strong { color: #134f9e; font-weight: 950 }
+.track { height: 14px; position: relative; border-radius: 99px; background: #fff; margin: .55rem 0 .4rem; box-shadow: inset 0 1px 3px #28497229 }
+.track span { display: block; height: 100%; border-radius: inherit; transform-origin: left; background: var(--fill); transition: transform .32s ease-out }
+#star { position: absolute; width: 36px; height: 36px; top: 50%; transform: translateY(-53%); right: -16px; filter: drop-shadow(0 2px 0 #dd891042) }
+
+/* Daily checklist */
+.dashboard { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1.84fr) minmax(340px, 1fr); gap: 28px; align-items: start }
+.schedule-title { min-height: 52px; margin-bottom: 1rem; justify-content: space-between }
+.schedule-title h2 { font-size: 2rem }
+#periods { padding: 4px; border-radius: 99px; background: #e9eef6; gap: 4px }
+#periods button { min-height: 44px; justify-content: center; font-size: .96rem; padding: 0 1rem; border-radius: 99px; font-weight: 850; color: var(--muted) }
+#periods .icon { width: 19px; height: 19px }
+#periods [aria-pressed=true] { background: var(--fill); color: white; box-shadow: 0 2px 4px #1353c231 }
+#periods .sun { color: #ee9c0a; fill: #ffc62d; stroke-width: 2.6 }
+#periods .sunset { color: #da692c }
+#periods .moon { color: #7869be; fill: #b5aeff }
+#periods [aria-pressed=true] .icon { color: #ffe16b; fill: #ffe16b }
+#activities, aside, .grid { display: grid; gap: 13px }
+.panel { background: white; box-shadow: var(--shadow); border: 1px solid var(--border); border-radius: 19px }
+.activity { padding-right: .88rem; gap: .85rem; transition: background-color .2s, border-color .2s }
+.activity button { border-radius: 18px; min-height: 86px; flex: 1; padding: .85rem 0 .85rem 1.12rem; gap: 1rem }
+.art { display: grid; place-items: center; flex: none; width: 3.45rem; height: 3.45rem; background: #fff0d0; border-radius: 17px }
+.art svg { width: 73%; height: 73% }
+.tint-1, .tint-4, .tint-8, .tint-15, .tint-18 { background: #dff2ff }
+.tint-2, .tint-6, .tint-14, .tint-16 { background: #ffebe3 }
+.tint-3, .tint-10, .tint-11 { background: #e4f7df }
+.tint-5, .tint-7, .tint-12, .tint-17 { background: #f0eaff }
+.item-copy { flex: 1 }
+.time { font-weight: 850; font-size: .925rem; color: var(--blue); margin-bottom: .1rem; flex-wrap: wrap; row-gap: .18rem }
+small { padding: .05rem .5rem; border-radius: 6px; background: #f1ebff; color: #6d439d }
+.name { display: block; font-weight: 850; font-size: 1.17rem; line-height: 1.3; flex: 1 }
+.chevron-right { color: #7489a4; transition: transform .16s }
+.checkbox { position: relative; display: grid; place-items: center; width: 48px; height: 48px; flex: none }
+.checkbox input { position: absolute; margin: 0; inset: 0; width: 100%; height: 100%; opacity: 0 }
+.checkbox span {
+  border-radius: 50%; background: white; width: 30px; height: 30px; border: 2px solid #8295ae;
+  display: grid; place-items: center; pointer-events: none; transition: background-color .18s, border-color .18s;
+}
+.checkbox .icon { opacity: 0; color: white; transform: scale(.5); stroke-width: 3.4; transition: opacity .18s, transform .2s }
+.checkbox input:checked + span { background: var(--green); border-color: var(--green) }
+.checkbox input:checked + span .icon { transform: scale(1); opacity: 1 }
+.activity:has(:checked) { border-color: #a0d9bd; background: #f1fff8 }
+.activity:has(:checked) .time, .mission:has(:checked) .name { color: var(--green) }
+.gentle { text-align: center; margin: 1.5rem 0 .5rem; color: var(--muted) }
+
+/* Missions and daily idea */
+aside { gap: 22px }
+.missions { padding: 1.25rem 1.4rem .65rem; border-radius: 24px }
+.mission-heading { gap: .6rem; margin-bottom: .58rem }
+.mission-heading > svg { width: 36px; height: 36px; flex: none }
+.mission-heading h2 { font-size: 1.68rem; flex: 1 }
+#mission-count { background: #fff1c9; color: #885006; padding: .2rem .78rem; border-radius: 99px; font-weight: 900 }
+.mission { min-height: 58px; gap: .78rem }
+.mission + .mission { border-top: 1px solid #eaf0f6 }
+.mission .name { font-size: 1.03rem; font-weight: 800 }
+.mini-art { display: flex; align-items: center; flex: none; width: 2rem; height: 2rem }
+.mission .checkbox { margin-right: -.65rem }
+.mission .checkbox span { width: 26px; height: 26px }
+.mission .check { width: 17px }
+#daily-idea {
+  position: relative; background: #fff3cc; padding: 1.38rem 1.5rem;
+  border-radius: 24px; border-color: #ffe4a0; isolation: isolate;
+  box-shadow: 0 3px #efb24037; overflow: hidden;
+}
+.idea-label { color: #8a4c08; font-size: .99rem; font-weight: 900; gap: .35rem }
+.idea-label .icon { color: #c9710b; fill: #ffcf39 }
+#daily-idea strong { display: block; font-size: 1.85rem; margin: .4rem 0 1.05rem; width: 64% }
+#daily-idea img { position: absolute; right: 1.5%; width: 42%; height: auto; top: 50%; transform: translateY(-50%); z-index: -1 }
+.action { width: fit-content; font-weight: 900; color: var(--blue); min-height: 44px }
+.action .icon { width: 1.1rem }
+#daily-idea .action { color: #593909; background: #ffda65; font-size: .93rem; border-radius: 99px; padding: .5rem .95rem; gap: .4rem }
+
+/* Cards for the rest of the week and parent reading */
+#library { padding-top: 1rem }
+#library > p { color: var(--muted); font-size: 1.12rem; margin-top: .55rem }
+.grid { margin-top: 2rem; gap: 1.3rem; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.card { padding: 1.45rem 1.5rem .9rem; display: flex; flex-direction: column; align-items: flex-start; color: var(--muted); gap: .6rem }
+.card .art { margin-bottom: .3rem }
+.card strong { color: var(--ink); font-size: 1.52rem }
+.card .action { margin-top: auto }
+.card.selected { background: #f0f9ff; border-color: #88bbfc }
+.weekday { color: var(--blue); font-weight: 900 }
+
+/* Detail sheets */
+dialog {
+  width: min(94%, 510px); max-width: 100%; max-height: 90vh; max-height: 90dvh;
+  border: 0; border-radius: 26px; color: var(--ink); padding: 0; background: white;
+  box-shadow: 0 18px 70px #0e244835; overscroll-behavior: contain;
+}
+dialog::backdrop { background: #11294d88 }
+dialog[open] { animation: appear .18s ease-out }
+@keyframes appear { from { opacity: 0; transform: translateY(12px) } }
+.dialog-bar { padding: 12px 16px 4px 26px; background: white; position: sticky; top: 0 }
+.close { margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; background: #edf2f8; border-radius: 50% }
+.dialog-content { padding: 0 1.75rem 1.75rem }
+.detail-label { color: var(--blue); font-weight: 850; margin-bottom: .75rem; flex-wrap: wrap }
+.dialog-content h2 { text-wrap: balance; font-size: 1.95rem; margin-bottom: .7rem }
+h3 { font-size: 1.1rem; font-weight: 900; margin: 1.2rem 0 .38rem }
+.dialog-content p, li { color: #405673; line-height: 1.58 }
+ul { padding-left: 1.4rem; margin-top: .6rem }
+li { margin-bottom: .6rem; padding-left: .3rem }
+li::marker { color: var(--fill) }
+.tip { background: #edf6ff; border-radius: 18px; padding: 1.1rem 1.2rem; margin-top: 1.2rem }
+.tip h3 { margin-top: 0 }
+.tip button { margin: .5rem 0 -.45rem }
+.source { display: block; margin-top: 1rem; border-top: 1px solid var(--border); padding-top: .9rem; font-size: .9rem; color: var(--muted) }
+.source strong { color: var(--blue); display: block; margin-bottom: .2rem }
+.source .icon { width: 16px; height: 16px; vertical-align: middle }
+.buttons { margin-top: 1.5rem; justify-content: flex-end; flex-wrap: wrap }
+.buttons button { min-height: 48px; padding: .6rem 1.1rem; border-radius: 99px; font-weight: 850 }
+.secondary { background: #eaf0f6 }
+.primary { background: var(--blue); color: white }
+@media (hover: hover) {
+  nav a:hover, #reset:hover, .close:hover, #periods button[aria-pressed=false]:hover, .secondary:hover { background: #dfeeff; color: var(--blue) }
+  .activity:hover, .card:hover { border-color: #a4c8f6 }
+  .activity button:hover .chevron-right { color: var(--blue); transform: translateX(2px) }
+  .checkbox:hover input:not(:checked) + span, .mission:hover input:not(:checked) + span { border-color: var(--green); background: #def8ec }
+  .card:hover, #daily-idea:hover { transform: translateY(-2px); box-shadow: 0 7px 16px #203b6412 }
+  .primary:hover { background: #0b4ea7 }
+  .tip button:hover, .source:hover strong { text-decoration: underline }
+}
+
+@media (max-width: 1100px) {
+  .dashboard { gap: 20px }
+  #periods button { padding: 0 .68rem; gap: .38rem }
+  .missions { padding-inline: 1rem }
+  .mission-heading h2 { font-size: 1.5rem }
+  .mission .name { font-size: 1rem }
+  .landscape { max-width: 84%; object-fit: cover; object-position: 82% center }
+  .hero-copy { width: 56% }
+  nav a { padding-inline: .9rem }
+}
+@media (max-width: 960px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr) 310px }
+  .schedule-title { flex-direction: column; align-items: flex-start }
+  #periods { width: 100% }
+  #periods button { flex: 1 }
+  .bar { min-height: 72px }
+  #reset span { display: none }
+  #reset { width: 44px; padding: 0; justify-content: center }
+  .brand { font-size: 1.6rem }
+  .brand img { width: 2.7rem }
+  .activity { padding-right: .5rem; gap: .5rem }
+  .activity button { gap: .65rem; padding-left: .85rem }
+  .activity .name { font-size: 1.05rem }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .progress { width: 77% }
+  .mission-heading { gap: .4rem }
+  #mission-count { padding-inline: .58rem }
+}
+@media (max-width: 800px) {
+  html { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom)) }
+  .dashboard { grid-template-columns: minmax(0, 1fr); margin-top: 1.3rem }
+  .schedule-title { flex-direction: row; align-items: center; margin-bottom: .85rem }
+  #periods { width: auto }
+  #periods button { padding-inline: .8rem }
+  #home:not(.only-missions) aside, .only-missions #agenda { display: none }
+  .only-missions .dashboard { display: block }
+  main { padding-top: 1rem; padding-bottom: calc(105px + env(safe-area-inset-bottom)) }
+  nav {
+    position: fixed; z-index: 5; bottom: 0; left: 0; right: 0;
+    background: white; border-top: 1px solid var(--border); box-shadow: 0 -4px 18px #19335609;
+    padding: 7px max(.35rem, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(.35rem, env(safe-area-inset-left));
+    gap: .25rem; justify-content: space-evenly;
+  }
+  nav a, nav a.mobile { flex-direction: column; display: flex; gap: 2px; border-radius: 15px; padding: .4rem .1rem; font-size: .82rem; flex: 1; text-align: center; max-width: 130px }
+  nav .icon { width: 23px; height: 23px }
+  .bar { min-height: 64px }
+  .hero { border-radius: 22px; min-height: 180px }
+  .hero-copy { width: 60%; padding-block: 1.35rem }
+  .landscape { max-width: none; height: 112%; top: -4%; right: -4% }
+  .date { font-size: .95rem }
+  .progress { font-size: .94rem; margin-top: .6rem }
+  .mission-heading h2 { font-size: 1.7rem }
+  #daily-idea img { max-width: 165px }
+}
+@media (max-width: 620px) {
+  .schedule-title { flex-direction: column; align-items: stretch; gap: .45rem }
+  .schedule-title h2 { font-size: 1.72rem }
+  #periods button { padding-inline: .4rem; font-size: .93rem }
+  .hero { min-height: 188px }
+  .hero-copy { padding: 1.05rem 0 1.12rem 5%; width: 61% }
+  .hero h1 { font-size: clamp(1.8rem, 7vw, 2.3rem); line-height: 1.03; max-width: 6.8em }
+  .landscape { height: min(100%, 48vw); top: auto; bottom: 0; right: calc(17% - 128px); mask-image: linear-gradient(90deg, transparent 54%, black 66%), linear-gradient(transparent, black 18%); mask-composite: intersect }
+  .progress .long { display: none }
+  .name { text-wrap: pretty }
+  .date { font-size: .82rem; gap: .32rem; line-height: 1.2; margin-bottom: .55rem }
+  .date .icon { width: 1rem }
+  .progress { font-size: .81rem; line-height: 1.25; width: 95%; max-width: 190px }
+  .track { height: 10px; width: 85%; margin-top: .58rem }
+  #star { width: 26px; height: 26px; right: -10px }
+  .activity { border-radius: 17px; padding-right: .35rem; gap: .5rem }
+  .activity button { min-height: 78px; padding: .72rem 0 .72rem .72rem; gap: .65rem }
+  .art { width: 2.85rem; height: 2.85rem; border-radius: 14px }
+  .activity .name { font-size: 1rem }
+  .time { font-size: .84rem; gap: .3rem }
+  .chevron-right { width: 17px }
+  #activities { gap: 11px }
+  .checkbox span { width: 28px; height: 28px }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.3rem }
+  .card { padding: 1.1rem 1.15rem .6rem; gap: .4rem }
+  #library { padding-top: .45rem }
+  #library > p { font-size: 1rem }
+  dialog { width: 100%; max-height: 94vh; max-height: 94dvh; border-radius: 25px 25px 0 0; margin: auto auto 0 }
+  .dialog-content { padding: 0 1.25rem calc(1.5rem + env(safe-area-inset-bottom)) }
+  .dialog-content h2 { font-size: 1.7rem }
+}
+@media (max-width: 390px) {
+  :root { --gutter: 12px }
+  .landscape { right: -15%; mask-image: linear-gradient(90deg, transparent 52%, black 67%), linear-gradient(transparent, black 23%) }
+  .date { font-size: .76rem }
+  #periods button { gap: .3rem; font-size: .85rem; padding-inline: .2rem }
+  .activity button { gap: .5rem; padding-left: .55rem }
+  .activity .name { font-size: .98rem }
+  .activity .art { width: 2.55rem; height: 2.55rem }
+  .mission-heading h2 { font-size: 1.4rem }
+  nav a, nav a.mobile { font-size: .76rem }
+  .progress { max-width: 154px }
+  #daily-idea { padding: 1.1rem }
+  #daily-idea strong { font-size: 1.5rem }
+}
+/* Keep text operable when the device uses a larger base font. */
+main.wrap, #agenda { container-type: inline-size }
+#reset { flex-shrink: 0 }
+.name, .card, .dialog-content, .brand, #daily-idea strong { overflow-wrap: anywhere }
+@container (width < 18rem) {
+  #periods { border-radius: 1.25rem; flex-wrap: wrap }
+  #periods button { flex-direction: column; gap: 3px; padding: .35rem .1rem }
+  .activity button { flex-wrap: wrap; padding-inline: .4rem 0 }
+  .activity .art { width: 36px; height: 36px }
+  .activity .item-copy { flex: 1 0 55% }
+  .activity .chevron-right { display: none }
+  .mission-heading { flex-wrap: wrap }
+  .mission-heading h2 { flex: 1 1 65% }
+  .mission { gap: .4rem; padding-block: .4rem }
+  #daily-idea img { display: none }
+  #daily-idea strong { width: 100% }
+  .art { width: 44px; height: 44px }
+  .hero-copy { width: 100%; padding: 1rem .7rem }
+  .hero h1 { max-width: 100%; font-size: 1.5rem; overflow-wrap: anywhere }
+  .hero { padding-bottom: 96px }
+  .landscape { height: 142px; right: -4%; mask-image: linear-gradient(transparent, black 45%) }
+  .progress { width: 100%; max-width: 100% }
+  .progress .track { width: 60% }
+  .activity, .missions, .card { padding-inline: .5rem }
+  #library h1 { font-size: 1.6rem; overflow-wrap: anywhere }
+}
+@media (max-width: 800px) {
+  nav a, nav a.mobile { font-size: min(.82rem, 4vw); overflow-wrap: anywhere }
+  .brand { font-size: min(1.6rem, 7vw) }
+  .brand img { width: min(2.7rem, 12vw) }
+  .bar { padding-block: 6px }
+  .dialog-content { padding-inline: min(1.25rem, 6vw) }
+  .tip { padding-inline: min(1.2rem, 5vw) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
+}

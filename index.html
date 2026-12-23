@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Mi horario de vacaciones, mis cinco misiones e ideas para jugar en familia.">
+    <title>Mi día · Mis Aventuras</title>
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./assets/icon-180.png">
+    <link rel="manifest" href="./app.webmanifest">
+    <link rel="preload" href="./assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#dia"><img src="./assets/logo.svg" width="52" height="46" alt="">Mis Aventuras</a>
+        <nav aria-label="Principal">
+          <a href="#dia"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#house"/></svg>Mi día</a>
+          <a href="#misiones" class="mobile"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#trophy"/></svg>Misiones</a>
+          <a href="#ideas"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#compass"/></svg>Ideas</a>
+          <a href="#padres"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#book-open"/></svg>Para padres</a>
+        </nav>
+        <button id="reset" aria-label="Reiniciar día"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#rotate-ccw"/></svg><span>Reiniciar día</span></button>
+      </div>
+    </header>
+    <main class="wrap" id="contenido" tabindex="-1">
+      <noscript>Activa JavaScript para poder usar el horario y marcar tus actividades.</noscript>
+      <p id="warning" role="alert" hidden>El navegador impide guardar las marcas. Se conservarán solo mientras la app esté abierta.</p>
+      <p id="offline-warning" role="alert" hidden></p>
+      <div id="home">
+        <section class="hero">
+          <img class="landscape" src="./assets/explorador.webp" alt="" width="2172" height="724" fetchpriority="high">
+          <div class="hero-copy">
+            <p class="date"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#calendar-days"/></svg><span id="date"></span></p>
+            <h1>¡Hola, explorador!</h1>
+            <div class="progress">
+              <p id="progress-label"></p>
+              <div class="track" aria-hidden="true"><span></span><i id="star"></i></div>
+            </div>
+          </div>
+        </section>
+        <div class="dashboard">
+          <section id="agenda" aria-label="Mi horario">
+            <div class="schedule-title">
+              <h2>Mi horario</h2>
+              <div id="periods" role="group" aria-label="Parte del día"></div>
+            </div>
+            <div id="activities"></div>
+            <p class="gentle">¡Mis vacaciones también son para descansar!</p>
+          </section>
+          <aside>
+            <section class="panel missions" id="missions">
+              <div class="mission-heading">
+                <h2>Mis 5 misiones</h2>
+                <span id="mission-count"></span>
+              </div>
+              <div id="mission-list"></div>
+            </section>
+            <button id="daily-idea" class="panel"></button>
+          </aside>
+        </div>
+      </div>
+      <section id="library" hidden></section>
+    </main>
+    <div id="updates" role="status" class="sr-only" aria-atomic="true"></div>
+    <dialog aria-labelledby="detail-title"><div id="detail"></div></dialog>
+  </body>
+</html>
